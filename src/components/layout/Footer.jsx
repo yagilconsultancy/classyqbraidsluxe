@@ -79,6 +79,9 @@ export default function Footer() {
             <Link to="/terms-of-service" className="hover:text-gold transition-colors">Terms of Service</Link>
           </div>
         </div>
+        <p className="mt-4 text-center text-xs text-white/40">
+          <a href="https://yagildigitalstudios.com" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Designed &amp; Developed by YAGIL Digital Studios</a>
+        </p>
       </div>
     </footer>
   );

@@ -6,6 +6,8 @@ import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import ScrollGuard from '@/components/ScrollGuard';
+import RouteMeta from '@/components/RouteMeta';
+import PromoPopup from '@/components/PromoPopup';
 
 // After a deploy, an open tab still points at old chunk filenames and the import
 // fails (blank page). Reload once to pick up the new build.
@@ -105,6 +107,8 @@ function App() {
     <QueryClientProvider client={queryClientInstance}>
       <Router>
         <ScrollGuard />
+        <RouteMeta />
+          <PromoPopup />
         <AuthenticatedApp />
       </Router>
       <Toaster />

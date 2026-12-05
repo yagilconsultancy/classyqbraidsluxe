@@ -1,0 +1,401 @@
+{
+ "hairstyles": [
+  {
+   "id": "6a6376bfee9c4e16f6275299",
+   "name": "Kinky twist",
+   "category": "braids",
+   "description": "",
+   "starting_price": 100.0,
+   "images": [
+    "/files/assets/747dbda0f_IMG_5363.jpeg",
+    "/files/assets/62207d14b_IMG_7613.jpeg",
+    "/files/assets/aa48f6f9e_IMG_5613.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a57be3604c4e761b309786e",
+   "name": "Sister Loc Maintainance",
+   "category": "locs",
+   "description": "",
+   "starting_price": 180.0,
+   "images": [
+    "/files/assets/ca5d941de_IMG_0406.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a55cd9dd45ab647410ad98e",
+   "name": "Ladies cornrows with extensions",
+   "category": "corn_rows",
+   "description": "This service charges is customized for 6-8 cornrows.\nStyle can be customized to your taste with hair inclusive ",
+   "starting_price": 120.0,
+   "images": [
+    "/files/assets/8f081ff4b_IMG_0748.jpeg",
+    "/files/assets/36c17967f_IMG_9652.jpeg",
+    "/files/assets/4e1ec805c_IMG_8720.jpeg",
+    "/files/assets/24f0a863e_IMG_5606.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a55c9df36ec255a539694be",
+   "name": "Starter sister locs (with extension)",
+   "category": "locs",
+   "description": "This service price DOES NOT include extensions",
+   "starting_price": 500.0,
+   "images": [
+    "/files/assets/f57930d4e_IMG_7675.png"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a55c727d8ac99893471da28",
+   "name": "Knotless braids",
+   "category": "braids",
+   "description": "",
+   "starting_price": 90.0,
+   "images": [
+    "/files/assets/50a7e9c7d_IMG_7339.jpeg",
+    "/files/assets/3da8984ba_IMG_6974.jpeg",
+    "/files/assets/9564ec31c_IMG_5846.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4da03ade0eeaa773d0654e",
+   "name": "Faux Locs/Butterfly locs",
+   "category": "locs",
+   "description": "This service price  DOES NOT include hair",
+   "starting_price": 150.0,
+   "images": [
+    "/files/assets/81e45ad3e_IMG_0366.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9fde587a430b528604a7",
+   "name": "Customized Cornrows (Price + Extension)",
+   "category": "corn_rows",
+   "description": "",
+   "starting_price": 100.0,
+   "images": [
+    "/files/assets/97e5a909b_IMG_9057.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9f81e8930359a361cf5b",
+   "name": "Fulani Braids",
+   "category": "braids",
+   "description": "",
+   "starting_price": 140.0,
+   "images": [
+    "/files/assets/8592b3e89_IMG_8511.jpeg",
+    "/files/assets/406517a76_IMG_6803.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9ef3270af6e02cbd32e8",
+   "name": "Boho Braids",
+   "category": "braids",
+   "description": "This service prices DOES NOT include hair but can be purchased from our store.",
+   "starting_price": 150.0,
+   "images": [
+    "/files/assets/f74c4fc13_IMG_6912.jpeg",
+    "/files/assets/be6735c37_IMG_0388.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9e836edcc6640455eb50",
+   "name": "French Curls Braids",
+   "category": "braids",
+   "description": "",
+   "starting_price": 150.0,
+   "images": [
+    "/files/assets/38c29a5dc_IMG_0808.jpeg",
+    "/files/assets/3aa0cfdc8_IMG_0986.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9e0843e918f4fcd5f7bf",
+   "name": "Men's Single Braids",
+   "category": "braids",
+   "description": "",
+   "starting_price": 70.0,
+   "images": [
+    "/files/assets/963527c7a_IMG_5675.jpeg",
+    "/files/assets/3d74fb2d8_Facetune_01-04-2026-21-09-47.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9cc09de232d4a8ef808f",
+   "name": "Sleek senegalese Twists ",
+   "category": "braids",
+   "description": "Precision Geometric Grids: Styles feature immaculate, razor-sharp square, diamond, or wave-like parting lines that expose the scalp in clean layouts.\n\nIntricate Root Techniques: Roots are expertly prepped using highly defined, uniform horizontal \"stiching\" or fresh interlocking and twisting.\n\nStructured Updos & Knots: Hair can be gathered into voluminous, upright Bantu knots or sculpted upward into multi-layered cornrow patterns.\n\nUniform, Rope-Like Twists: Mid-sized two-strand twists or braids are crafted with a polished, sleek sheen and a uniform, cascading thickness.\n\nGoddess & Coiled Ends: Medium or long styles seamlessly transition near the tips into soft, springy ringlets or bouncy, voluminous boho curls.\n\nRich Color Dynamics: The styles utilize strategic color choices, seamlessly blending dark roots into deep espresso or warm copper-brown tones.",
+   "starting_price": 80.0,
+   "images": [
+    "/files/assets/71968f132_IMG_9199.jpeg",
+    "/files/assets/a02459d0c_IMG_9201.jpeg",
+    "/files/assets/216389c67_IMG_8512.jpeg",
+    "/files/assets/b742eed42_IMG_9629.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9b850dfad57ed4de87db",
+   "name": " Stitch Men's Cornrows ",
+   "category": "corn_rows",
+   "description": "For 6-8 Cornrows.\n\nSharp Stitch Technique: Features ultra-precise, horizontal \"stitch\" parts at the roots for a clean, highly defined geometric texture along the scalp.\n\nContoured Curved Flow: The cornrows are braided at a dynamic angle, smoothly curving to follow the natural shape and contours of the head.\n\nNeat, Tapered Finish: The feed-in braids start tight at the hairline and maintain a uniform thickness down to the nape, ending in clean, short braided tails.",
+   "starting_price": 70.0,
+   "images": [
+    "/files/assets/9885b2dba_IMG_9062.jpeg",
+    "/files/assets/7bac6a8a3_IMG_1006.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d9a51d11944659da9a6a1",
+   "name": "Bantu Knot (Price + Extension)",
+   "category": "braids",
+   "description": "Geometric Parts: Meticulously sectioned into crisp, large square and diamond shapes.\nSculpted Knots: Hair is smoothed at the roots and wound into voluminous, structured, upright knots.\nTwo-Tone Color: Dark roots transition into a rich, warm copper-brown tone woven through the knots.\nFraming Tendril: A single, delicate wavy curl is left out in front of the ear.",
+   "starting_price": 100.0,
+   "images": [
+    "/files/assets/40793dbc2_IMG_9530.jpeg",
+    "/files/assets/7f28b9579_IMG_9528.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d997cf756355410b709ff",
+   "name": "Patewo Cornrows",
+   "category": "corn_rows",
+   "description": "Upward Stitch Cornrows: The sides and back feature thin, ultra-precise feed-in cornrows braided horizontally and vertically upward with clean, crisp \"stitch\" parting lines.\nSculpted Crown Mohawk: The braided ends meet along the center of the head, expertly woven or pinned into a voluminous, structured, mohawk-style crown that runs down to the nape of the neck.\nFulani Accents: Features classic Fulani framing elements, including side braids left to drape gracefully in front of the ear.",
+   "starting_price": 120.0,
+   "images": [
+    "/files/assets/567b8fbac_IMG_8356.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d97d1c767f716d5dab22b",
+   "name": "Kids Styles ",
+   "category": "braids",
+   "description": "Choose from our numerous styles we have for your kids with extensions.",
+   "starting_price": 100.0,
+   "images": [
+    "/files/assets/7d1329c82_IMG_0379.jpeg",
+    "/files/assets/48eb7b72b_IMG_0378.jpeg",
+    "/files/assets/e6116d799_IMG_9488.jpeg",
+    "/files/assets/9e9d1e72a_D54B3959-06F4-4D69-A519-D772CBDA28F1.jpeg",
+    "/files/assets/76b8bb7cf_IMG_6901.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d91e06ffaac5b421c6761",
+   "name": "Customized Cornrows",
+   "category": "corn_rows",
+   "description": "Think of this as the ultimate power move for your hair\u2014combining the sharp, flawless structure of precision braiding with the soft, romantic drama of a voluminous blowout.\n\nThe 3D Layering Effect: Instead of a flat braid style, we section the hair into three horizontal tiers. By stacking the rows, we create an incredible, multi-dimensional fullness that moves beautifully when you walk.\n\nThe \"Snatched\" Front: The top and sides feature hyper-crisp, straight-back cornrows that give you a sleek, face-lifting effect. The parting is mathematically neat, showing off a flawless scalp grid.\n\nThe Romantic Drop: The braids effortlessly melt mid-way into a cascade of high-glam, bouncy boho curls. It\u2019s the perfect balance of effortless texture and high-fashion structure.\n\nThe Vibe: Bold, luxurious, and unapologetically full-bodied. It gives you the neatness and low-maintenance perks of cornrows at the front, with all the bounce and drama of a gorgeous curly install in the back.",
+   "starting_price": 160.0,
+   "images": [
+    "/files/assets/47d01779d_IMG_9194.jpeg",
+    "/files/assets/6f765af47_IMG_9195.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d8f9b38c62d63f08a21c2",
+   "name": "Mini Locs",
+   "category": "locs",
+   "description": "This is a perfect example of a protective updo style for starter sister locs. It shows the versatility of the micro-scale allowing the locs to be treated like thick strands of hair to create a classic flat-twisted or cornrowed look while keeping the roots secure and neat.",
+   "starting_price": 400.0,
+   "images": [
+    "/files/assets/15d3ad3e4_IMG_9281.jpeg",
+    "/files/assets/449d09a60_IMG_9282.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a4d8f223f89f5729b9fa93d",
+   "name": "Starter Sister Locs(Only hair)",
+   "category": "locs",
+   "description": "Micro-Sized Grid:The hair is split into incredibly neat, tiny, geometric micro-locs with a highly defined and clean parting network across the scalp.\nSectioned Bundles: The locs are gathered into multiple distinct, rounded mini-bundles or Bantu knots across the head, wrapped neatly at the base.\nFresh & Structured: Designed for tightly coiled or kinky natural hair, the style features tightly maintained roots from fresh interlocking or twisting, giving it a structured and playful look.",
+   "starting_price": 400.0,
+   "images": [
+    "/files/assets/14a86c863_IMG_9586.jpeg",
+    "/files/assets/f48d2994f_IMG_9580.jpeg",
+    "/files/assets/d9761568a_IMG_0406.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a42d0dddb776574b0a78826",
+   "name": "JayDah WayDa",
+   "category": "braids",
+   "description": "The Conrows in front determine the price. Kindly contact us",
+   "starting_price": 120.0,
+   "images": [
+    "/files/assets/9a62e27bb_WhatsAppImage2026-06-29at40119PM.jpeg",
+    "/files/assets/79c7be460_WhatsAppImage2026-06-29at40128PM.jpeg",
+    "/files/assets/66a7ececa_WhatsAppImage2026-06-29at35829PM2.jpeg",
+    "/files/assets/50903e88e_WhatsAppImage2026-06-29at35829PM1.jpeg",
+    "/files/assets/d7f50501b_WhatsAppImage2026-06-29at35829PM.jpeg"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a42cd7d7ad26ebd38f6892c",
+   "name": "Synthetic Boho Braids",
+   "category": "braids",
+   "description": "Synthetic Boho Curls",
+   "starting_price": 150.0,
+   "images": [
+    "/files/assets/c13a9c7a2_IMG_52971.png"
+   ],
+   "sort_order": 0
+  },
+  {
+   "id": "6a2a0d6a90f70c12878fb7b4",
+   "name": "Full Boho Fulani Braids",
+   "category": "braids",
+   "description": "Boho curls and regular braiding extension;\nSmall, SMedium, Medium and Large Available\nPrice display does not include hair extension",
+   "starting_price": 180.0,
+   "images": [
+    "/files/assets/ccd4c398f_IMG_0707.JPG",
+    "/files/assets/d1e7a3eab_IMG_0708.JPG",
+    "/files/assets/411f8d466_IMG_0706.JPG"
+   ],
+   "sort_order": 0
+  }
+ ],
+ "products": [
+  {
+   "id": "6a4e92f7ee8feecd7a2d2124",
+   "name": "3X Pre Stretched Braiding Extension",
+   "description": "Ready to elevate your braid game? Get the premium pre-stretched synthetic braiding hair shown in the display image. Featuring a convenient 3X multipack and a generous amazing length, this 100% Kanekalon fiber hair is pre-layered for a perfect, natural taper.\n\nIt's lightweight, completely tangle-free, and hot-water set approved.\n\n\ud83d\uded2 Click \"Add to Cart Now\" to get your bundles today!",
+   "price": 8.99,
+   "sale_price": null,
+   "length_prices": {
+    "52\"": 8.45
+   },
+   "images": [
+    "/files/assets/dffbd6fcc_WhatsAppImage2026-07-08at15027PM1.jpeg",
+    "/files/assets/dc11eeb30_WhatsAppImage2026-07-08at15027PM.jpeg"
+   ]
+  },
+  {
+   "id": "6a4e8dc6bbb0fb2c676e8e07",
+   "name": "Lotta Body Hair Musse",
+   "description": "Achieve salon-quality styles at home with the iconic mousse as displayed. This versatile foaming formula is enriched with Coconut & Shea Oils to deeply moisturize while providing a flexible, long-lasting hold. Whether you are laying down a sleek wrap, molding a style, or reviving your curls, this mousse delivers an effortless, touchable finish.",
+   "price": 8.5,
+   "sale_price": null,
+   "length_prices": null,
+   "images": [
+    "/files/assets/c1d363da0_lotta2.jpeg",
+    "/files/assets/1182b6e32_lotta1.jpeg"
+   ]
+  },
+  {
+   "id": "6a4e8aabc57e4e42831371af",
+   "name": "Premium Human Hair Boho Curls",
+   "description": "Get the effortless, dreamy look featured sample. Made from 100% Human Hair, these rich Deep Wave bundles offer unmatched softness, minimal shedding, and beautiful definition. Perfect for boho braids that won't frizz out!",
+   "price": 40.0,
+   "sale_price": null,
+   "length_prices": {
+    "16\" 50g": 45,
+    "16\" 100g": 85,
+    "12\" 50g": 40,
+    "12\" 100g": 75
+   },
+   "images": [
+    "/files/assets/be8a1697a_IMG_0956.jpeg",
+    "/files/assets/528227e00_IMG_0957.jpeg",
+    "/files/assets/5dede7c34_IMG_0958.jpeg",
+    "/files/assets/c50a302fd_IMG_0959.jpeg",
+    "/files/assets/ef4c00bf3_IMG_0960.jpeg"
+   ]
+  },
+  {
+   "id": "6a4e88fb6969d30ebcabac1c",
+   "name": "Premium Bone Straight",
+   "description": "Upgrade your hair game with the finest bone straight texture on the market. This high-quality bundle offers an incredibly sleek, tangle-free experience with maximum shine. Whether you're going for a sharp, blunt cut or effortless inches, this hair maintains its bone-straight integrity all day long.\n\nWhy You'll Love It:\nZero Effort: Stays bone straight with minimal styling required.\n\nSeamless Blend: The natural 1B# shade blends beautifully with most hair types.\n\nFull & Healthy: Thick from the top bundle right down to the ends.",
+   "price": 10.02,
+   "sale_price": null,
+   "length_prices": {},
+   "images": [
+    "/files/assets/9cd404468_IMG_0945.jpeg",
+    "/files/assets/8052ffecc_IMG_0946.jpeg",
+    "/files/assets/6434a3d31_IMG_0947.jpeg",
+    "/files/assets/9b8b1223e_IMG_0948.jpeg",
+    "/files/assets/804a7ad9f_IMG_0949.jpeg",
+    "/files/assets/60a4e2457_IMG_0950.jpeg"
+   ]
+  },
+  {
+   "id": "6a4e874f2daedf982520c3f0",
+   "name": "Premium Italian Curls",
+   "description": "Make a bold, glamorous statement with our premium Italian Curl Braiding Hair in a rich, show-stopping different colors. Designed to bring ultimate volume and luxury to your protective styles, this hair features breathtakingly plush, pre-curled spirals that cascade into a soft, bouncy finish. Made from top-tier, silky synthetic fibers, it delivers a high-gloss shine while remaining incredibly lightweight and effortless to style.\n\n\nTexture: Ultra-silky and soft with tight, ultra-bouncy spiral curls",
+   "price": 12.0,
+   "sale_price": 10.0,
+   "length_prices": {
+    "18\"": 10.01
+   },
+   "images": [
+    "/files/assets/07fe9fb85_IMG_0938.jpeg",
+    "/files/assets/8df1500d7_IMG_0939.jpeg",
+    "/files/assets/8fa2404b0_IMG_0940.jpeg",
+    "/files/assets/adf5f8355_IMG_0941.jpeg",
+    "/files/assets/ed44226a8_IMG_0942.jpeg",
+    "/files/assets/d3d93cbfa_IMG_0943.jpeg",
+    "/files/assets/d870aa904_IMG_0944.jpeg"
+   ]
+  },
+  {
+   "id": "6a4e8552efa00456c31a3b71",
+   "name": "Premium French Curl Braiding Hair",
+   "description": "Elevate your protective styles with our premium French Curl Braiding Hair in the stunning, sun-kissed shade. Perfect for creating effortless, glamorous knotless braids, box braids, or twists with bouncy, voluminous spiral ends. Crafted from high-quality, silky synthetic fibers, this hair is lightweight, tangle-free, and designed to hold its flawless curl all day.\n\nTexture: Silky smooth with a tight, pre-curled spiral finish",
+   "price": 9.99,
+   "sale_price": null,
+   "length_prices": {
+    "14": 9.99,
+    "18": 9.99,
+    "24": 9.99
+   },
+   "images": [
+    "/files/assets/fe8696f2a_IMG_0933.jpeg",
+    "/files/assets/9ec16b88d_IMG_0934.jpeg",
+    "/files/assets/29165beb6_IMG_0935.jpeg",
+    "/files/assets/c2271a22c_IMG_0936.jpeg",
+    "/files/assets/e11e5bfaf_IMG_0930.jpeg",
+    "/files/assets/f8ad9f994_IMG_0931.jpeg"
+   ]
+  },
+  {
+   "id": "6a42e7b401f92efc9426e1f8",
+   "name": "Loc 'N Braiding Gel",
+   "description": "",
+   "price": 35.0,
+   "sale_price": null,
+   "length_prices": null,
+   "images": [
+    "/files/assets/dbd880fa2_LOcN.jpeg"
+   ]
+  },
+  {
+   "id": "6a2a0d6a90f70c12878fb7b8",
+   "name": "Premium Human Hair Bundles - Body Wave",
+   "description": "100% unprocessed virgin human hair bundles. Soft, silky body wave texture that blends naturally.",
+   "price": 89.99,
+   "sale_price": null,
+   "length_prices": null,
+   "images": [
+    "/files/assets/6e5f93746_generated_2150c59b.png"
+   ]
+  }
+ ]
+}

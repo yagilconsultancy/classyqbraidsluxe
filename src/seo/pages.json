@@ -1,0 +1,49 @@
+{
+  "site": {
+    "name": "ClassyqBraidsLuxe",
+    "url": "https://classyqbraidsluxe.com",
+    "phone": "+1-437-299-6513",
+    "phoneDisplay": "(437) 299-6513",
+    "email": "hello@classyqbraidsluxe.com",
+    "locality": "London",
+    "region": "ON",
+    "country": "CA",
+    "instagram": "https://www.instagram.com/classyqbraids.ca",
+    "tiktok": "https://www.tiktok.com/@classyqbraids",
+    "currency": "CAD"
+  },
+  "pages": {
+    "/": {
+      "title": "ClassyqBraidsLuxe | Luxury Braiding Salon in London, Ontario",
+      "description": "Knotless, box, goddess and boho braids, cornrows, locs and premium hair extensions in London, Ontario. Pick your style and book online in minutes."
+    },
+    "/styles": {
+      "title": "Braiding Styles & Prices | ClassyqBraidsLuxe London, ON",
+      "description": "Browse knotless braids, box braids, boho braids, cornrows, locs and more with starting prices. Book your braiding appointment in London, Ontario."
+    },
+    "/book": {
+      "title": "Book a Braiding Appointment | ClassyqBraidsLuxe London, ON",
+      "description": "Choose your style, size, length and time, then confirm with a $30 deposit. Online booking for braids in London, Ontario with email confirmation."
+    },
+    "/shop": {
+      "title": "Hair Extensions & Braiding Hair Shop | ClassyqBraidsLuxe",
+      "description": "Shop premium pre-stretched braiding hair and extensions chosen by a London, Ontario braiding salon. Order online with lengths, colours and prices."
+    },
+    "/about": {
+      "title": "About ClassyqBraidsLuxe | Braiding Studio in London, Ontario",
+      "description": "Meet ClassyqBraidsLuxe, a London, Ontario braiding studio blending traditional technique with a luxury experience and premium hair extensions."
+    },
+    "/contact": {
+      "title": "Contact ClassyqBraidsLuxe | London, Ontario Braiding Salon",
+      "description": "Call (437) 299-6513, email hello@classyqbraidsluxe.com or send a message to ClassyqBraidsLuxe in London, Ontario."
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy | ClassyqBraidsLuxe",
+      "description": "How ClassyqBraidsLuxe collects, uses and protects your personal information when you book appointments or order hair products."
+    },
+    "/terms-of-service": {
+      "title": "Terms of Service | ClassyqBraidsLuxe",
+      "description": "Booking, deposit, cancellation and ordering terms for ClassyqBraidsLuxe braiding services and hair products in London, Ontario."
+    }
+  }
+}
