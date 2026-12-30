@@ -12,13 +12,12 @@ const SIZE_OPTIONS = [
 ];
 
 export default function SizePriceSelector({ selected, onSelect, sizePrices = {}, sizeContactUs = [], startingPrice = 0 }) {
-  const [showAll, setShowAll] = React.useState(!selected);
-  const visible = selected && !showAll ? SIZE_OPTIONS.filter(o => o.value === selected) : SIZE_OPTIONS;
+  // Always list every size with its price; the chosen one is highlighted.
+  const visible = SIZE_OPTIONS;
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
         <h3 className="font-display text-xl text-onyx">Select Hair Size</h3>
-        {selected && !showAll && <button onClick={() => setShowAll(true)} className="text-xs text-gold underline">Change</button>}
       </div>
       <p className="text-xs text-muted-foreground mb-6">Price shown per size. Final total calculated at checkout.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -35,7 +34,7 @@ export default function SizePriceSelector({ selected, onSelect, sizePrices = {},
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               
-              onClick={() => { if (isSelected && !showAll) return setShowAll(true); onSelect(opt.value, isContactUs ? 0 : (price != null ? price : startingPrice), isContactUs); setShowAll(false); }}
+              onClick={() => onSelect(opt.value, isContactUs ? 0 : (price != null ? price : startingPrice), isContactUs)}
               className={`rounded-2xl p-4 text-left border-2 transition-colors hover:shadow-md ${
                 isSelected ? 'border-gold bg-gold/5' : 'border-border hover:border-gold/50'
               }`}

@@ -90,6 +90,8 @@ export default function Book() {
           hairstyle_id: style.id,
           hairstyle_name: style.name,
           total_price: style.starting_price || 0,
+          hair_size: '',
+          requires_quote: false,
         }));
         setStep(1); // Skip straight to Size
       }
