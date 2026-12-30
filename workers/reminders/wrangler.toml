@@ -6,4 +6,4 @@ compatibility_date = "2025-01-01"
 crons = ["0 * * * *"]
 
 [vars]
-SITE_URL = "https://classyqbraidsluxe.pages.dev"
+SITE_URL = "https://classyqbraidsluxe.com"
