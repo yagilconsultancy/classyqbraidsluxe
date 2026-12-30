@@ -23,7 +23,7 @@ export default function PaymentProof() {
   useEffect(() => {
     const raw = sessionStorage.getItem('payment_pending');
     const t = sessionStorage.getItem('payment_type');
-    if (raw) setPendingData(JSON.parse(raw));
+    if (raw) { try { setPendingData(JSON.parse(raw)); } catch { /* ignore corrupted value */ } }
     if (t) setType(t);
   }, []);
 
@@ -94,7 +94,7 @@ export default function PaymentProof() {
       }
     } catch (err) {
       console.error('Submit error:', err);
-      toast.error('Something went wrong. Please try again.');
+      toast.error(err?.userMessage || 'Something went wrong. Please try again.');
     }
 
     setUploading(false);
@@ -190,7 +190,7 @@ export default function PaymentProof() {
                   <span className="font-medium">
                     {pendingData?.bookingData?.requires_quote
                       ? 'Contact for Quote'
-                      : `$${(totalAmount - BOOKING_DEPOSIT).toFixed(2)}`}
+                      : `$${Math.max(totalAmount - BOOKING_DEPOSIT, 0).toFixed(2)}`}
                   </span>
                 </div>
               </>

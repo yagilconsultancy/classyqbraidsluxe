@@ -10,6 +10,10 @@ function generateOrderNumber() {
   return n;
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const fail = (error, status = 400) => Response.json({ error }, { status });
+const safeParse = (s, d) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   let body;
@@ -28,7 +32,31 @@ export async function onRequestPost(context) {
     );
   }
 
-  const subtotal = items.reduce((sum, i) => sum + (i.price || 0) * (i.quantity || 1), 0);
+  if (items.length > 50) return fail("Too many items");
+  if (!EMAIL_RE.test(String(customerInfo.email).trim())) return fail("Please enter a valid email address");
+
+  // Never trust prices from the browser: rebuild each line from the products table.
+  const cleanItems = [];
+  for (const it of items) {
+    const qty = Number(it?.quantity ?? 1);
+    if (!Number.isInteger(qty) || qty < 1 || qty > 50) return fail("Invalid quantity");
+    const p = it?.product_id
+      ? await env.DB.prepare("SELECT * FROM products WHERE id = ?").bind(it.product_id).first()
+      : null;
+    if (!p || !p.is_active) return fail("An item in your cart is no longer available");
+    const lengthPrices = safeParse(p.length_prices, null);
+    let unit;
+    if (lengthPrices && Object.keys(lengthPrices).length) {
+      unit = lengthPrices[it.selected_length];
+      if (unit == null) return fail("Please re-select a length for an item in your cart");
+    } else {
+      unit = p.sale_price && p.sale_price < p.price ? p.sale_price : p.price;
+    }
+    unit = Number(unit);
+    if (!Number.isFinite(unit) || unit < 0) return fail("An item in your cart has an invalid price");
+    cleanItems.push({ ...it, product_name: p.name, price: unit, quantity: qty });
+  }
+  const subtotal = Math.round(cleanItems.reduce((sum, i) => sum + i.price * i.quantity, 0) * 100) / 100;
 
   const id = crypto.randomUUID();
   let order_number = generateOrderNumber();
@@ -47,8 +75,8 @@ export async function onRequestPost(context) {
       items, subtotal, total, status, payment_status, payment_proof_image
     ) VALUES (?,?,?,?,?,?,?,?,?,?,?)`
   ).bind(
-    id, order_number, customerInfo.name, customerInfo.email, customerInfo.phone || null,
-    JSON.stringify(items), subtotal, subtotal, "pending", "unpaid", payment_proof_image || null
+    id, order_number, String(customerInfo.name).slice(0, 120), String(customerInfo.email).trim().slice(0, 200), customerInfo.phone ? String(customerInfo.phone).slice(0, 40) : null,
+    JSON.stringify(cleanItems), subtotal, subtotal, "pending", "unpaid", payment_proof_image || null
   ).run();
 
   const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(id).first();

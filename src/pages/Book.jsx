@@ -59,8 +59,8 @@ export default function Book() {
     if (returnedFromShop) {
       const saved = sessionStorage.getItem('booking_in_progress');
       if (saved) {
-        setBooking(JSON.parse(saved));
-        setStep(4); // go to Date & Time after returning from shop
+        try { setBooking(JSON.parse(saved)); setStep(4); } catch { /* corrupted draft: start fresh */ }
+        // // go to Date & Time after returning from shop
         sessionStorage.removeItem('booking_in_progress');
       }
     } else if (styleId) {
@@ -144,7 +144,7 @@ export default function Book() {
       case 2: return !!booking.hair_length;
       case 3: return !!booking.extension_source;
       case 4: return !!booking.appointment_date && !!booking.appointment_time;
-      case 5: return !!booking.customer_name && !!booking.customer_email && !!booking.customer_phone;
+      case 5: return !!booking.customer_name && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((booking.customer_email || '').trim()) && !!booking.customer_phone;
       default: return true;
     }
   };
@@ -278,6 +278,9 @@ export default function Book() {
                       hairstyle_id: style.id,
                       hairstyle_name: style.name,
                       total_price: style.starting_price || 0,
+                      // a new style invalidates the previous size/price choice
+                      hair_size: style.id === booking.hairstyle_id ? booking.hair_size : '',
+                      requires_quote: style.id === booking.hairstyle_id ? booking.requires_quote : false,
                     });
                   }}
                 />
@@ -315,7 +318,7 @@ export default function Book() {
                 <DateTimeSelector
                   selectedDate={booking.appointment_date}
                   selectedTime={booking.appointment_time}
-                  onDateChange={(d) => setBooking({ ...booking, appointment_date: d })}
+                  onDateChange={(d) => setBooking({ ...booking, appointment_date: d, appointment_time: '' })}
                   onTimeChange={(t) => setBooking({ ...booking, appointment_time: t })}
                 />
               )}

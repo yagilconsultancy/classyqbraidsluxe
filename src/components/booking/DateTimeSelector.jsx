@@ -2,7 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { dataApi } from '@/api/dataClient';
 import { Calendar } from '@/components/ui/calendar';
-import { format, isBefore, startOfDay } from 'date-fns';
+import { format } from 'date-fns';
 import { Clock } from 'lucide-react';
 
 const timeSlots = [
@@ -13,8 +13,20 @@ const timeSlots = [
   '5:00 PM', '5:30 PM', '6:00 PM',
 ];
 
+// "Now" in the salon's timezone, so past-time checks don't depend on the visitor's device.
+function torontoNow() {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Toronto', hour12: false,
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric',
+    }).formatToParts(new Date()).map(x => [x.type, x.value])
+  );
+  const pad = (n) => String(n).padStart(2, '0');
+  return { date: `${p.year}-${pad(p.month)}-${pad(p.day)}`, minutes: (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10) };
+}
+
 export default function DateTimeSelector({ selectedDate, selectedTime, onDateChange, onTimeChange }) {
-  const today = startOfDay(new Date());
+  const now = torontoNow();
   const dateVal = selectedDate ? new Date(selectedDate + 'T00:00:00') : undefined;
 
   const { data: bookings = [] } = useQuery({
@@ -23,10 +35,14 @@ export default function DateTimeSelector({ selectedDate, selectedTime, onDateCha
     enabled: !!selectedDate,
   });
 
-  const { data: blocked = [] } = useQuery({
-    queryKey: ['availability-blocked'],
-    queryFn: () => dataApi.availability.filter({ is_blocked: true }),
+  const { data: availability = [] } = useQuery({
+    queryKey: ['availability-all'],
+    queryFn: () => dataApi.availability.list(),
   });
+  const blocked = availability.filter(s => s.is_blocked);
+  // Weekly hours set in Admin > Availability. A weekday with no rows keeps the
+  // defaults (Sunday closed, otherwise the full slot list).
+  const weekly = availability.filter(s => !s.specific_date && s.day_of_week != null);
 
   // Full-day blocked dates → disabled in the calendar
   const fullDayBlockedDates = new Set(
@@ -42,13 +58,29 @@ export default function DateTimeSelector({ selectedDate, selectedTime, onDateCha
     .forEach(b => takenTimes.add(b.appointment_time));
 
   const timeToMin = (t) => {
-    const m = String(t || '').match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    const m = String(t || '').match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
     if (!m) return null;
+    if (!m[3]) return parseInt(m[1]) * 60 + parseInt(m[2]);
     let h = parseInt(m[1]); const min = parseInt(m[2]); const ap = m[3].toUpperCase();
     if (ap === 'PM' && h !== 12) h += 12;
     if (ap === 'AM' && h === 12) h = 0;
     return h * 60 + min;
   };
+
+  const isOutsideHours = (dateStr, time) => {
+    if (!dateStr) return false;
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const rows = weekly.filter(r => r.day_of_week === dow);
+    if (!rows.length) return dow === 0;
+    const slot = timeToMin(time);
+    return !rows.some(r => {
+      const s = timeToMin(r.start_time), e = timeToMin(r.end_time);
+      return r.is_available && s != null && e != null && slot >= s && slot < e;
+    });
+  };
+
+  const isPast = (time) => selectedDate === now.date && timeToMin(time) <= now.minutes;
 
   const isTimeBlocked = (time) => {
     const slot = timeToMin(time);
@@ -74,7 +106,13 @@ export default function DateTimeSelector({ selectedDate, selectedTime, onDateCha
             mode="single"
             selected={dateVal}
             onSelect={(d) => d && onDateChange(format(d, 'yyyy-MM-dd'))}
-            disabled={(date) => isBefore(date, today) || date.getDay() === 0 || fullDayBlockedDates.has(format(date, 'yyyy-MM-dd'))}
+            disabled={(date) => {
+              const ds = format(date, 'yyyy-MM-dd');
+              if (ds < now.date || fullDayBlockedDates.has(ds)) return true;
+              const dow = date.getDay();
+              const rows = weekly.filter(r => r.day_of_week === dow);
+              return rows.length ? !rows.some(r => r.is_available) : dow === 0;
+            }}
             className="border border-border"
           />
         </div>
@@ -90,7 +128,7 @@ export default function DateTimeSelector({ selectedDate, selectedTime, onDateCha
           ) : (
             <div className="grid grid-cols-3 gap-2 max-h-[280px] overflow-y-auto">
               {timeSlots.map(time => {
-                const isTaken = takenTimes.has(time) || isTimeBlocked(time);
+                const isTaken = takenTimes.has(time) || isTimeBlocked(time) || isPast(time) || isOutsideHours(selectedDate, time);
                 return (
                   <button
                     key={time}
@@ -111,7 +149,7 @@ export default function DateTimeSelector({ selectedDate, selectedTime, onDateCha
             </div>
           )}
           {selectedDate && takenTimes.size > 0 && (
-            <p className="text-xs text-muted-foreground mt-3">Greyed-out times are already booked or blocked.</p>
+            <p className="text-xs text-muted-foreground mt-3">Greyed-out times are booked, blocked or unavailable.</p>
           )}
         </div>
       </div>

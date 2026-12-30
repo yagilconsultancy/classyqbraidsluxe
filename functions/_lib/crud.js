@@ -1,12 +1,17 @@
 // Tiny whitelisted-column CRUD helper for admin endpoints. Column names come
 // only from the `cols` spec (never from the request), values are always bound.
 // type: "text" | "num" | "bool" | "json"
-function coerce(type, v) {
+function coerce(c, v) {
+  const type = c.type;
   if (v === undefined) return undefined;
-  if (v === null || v === "") return type === "num" ? null : type === "json" ? "[]" : null;
+  if (v === null || v === "") return type === "num" ? null : type === "json" ? (c.obj ? null : "[]") : null;
   if (type === "bool") return v ? 1 : 0;
   if (type === "num") { const n = Number(v); return Number.isFinite(n) ? n : null; }
-  if (type === "json") return typeof v === "string" ? v : JSON.stringify(v);
+  if (type === "json") {
+    if (typeof v !== "string") return JSON.stringify(v);
+    JSON.parse(v); // throws on invalid JSON; caught in prepare()
+    return v;
+  }
   return String(v);
 }
 
@@ -27,7 +32,8 @@ export function makeCrud(table, cols, { orderBy = "created_date DESC", enums = {
   const prepare = (body, requireAll) => {
     const sets = {};
     for (const k of names) {
-      const v = coerce(cols[k].type, body[k]);
+      let v;
+      try { v = coerce(cols[k], body[k]); } catch { return { error: `Invalid ${k}` }; }
       if (v === undefined) {
         if (requireAll && cols[k].required) return { error: `Missing ${k}` };
         continue;

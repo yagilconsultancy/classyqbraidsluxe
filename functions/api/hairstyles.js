@@ -2,6 +2,8 @@
 // for the public pages (Home, Styles, HeroSection). Returns every row (active
 // and inactive); the frontend already filters is_active client-side, same as
 // it did against Base44.
+const safeParse = (s, d) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
+
 export async function onRequestGet({ env }) {
   const { results } = await env.DB.prepare(
     "SELECT * FROM hairstyles ORDER BY sort_order ASC, created_date ASC"
@@ -9,9 +11,9 @@ export async function onRequestGet({ env }) {
 
   const hairstyles = results.map((row) => ({
     ...row,
-    images: row.images ? JSON.parse(row.images) : [],
-    size_prices: row.size_prices ? JSON.parse(row.size_prices) : null,
-    size_contact_us: row.size_contact_us ? JSON.parse(row.size_contact_us) : [],
+    images: safeParse(row.images, []),
+    size_prices: safeParse(row.size_prices, null),
+    size_contact_us: safeParse(row.size_contact_us, []),
     is_active: !!row.is_active,
   }));
 

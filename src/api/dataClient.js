@@ -25,7 +25,13 @@ async function postJson(path, data) {
     body: JSON.stringify(data),
   });
   if (!res.ok) {
-    throw new Error(`${path} failed: ${res.status} ${res.statusText}`);
+    const err = new Error(`${path} failed: ${res.status} ${res.statusText}`);
+    err.status = res.status;
+    // 4xx errors carry a message written for the customer (e.g. "that time was just booked").
+    if (res.status >= 400 && res.status < 500) {
+      try { err.userMessage = (await res.json()).error; } catch { /* no body */ }
+    }
+    throw err;
   }
   return res.json();
 }
@@ -58,7 +64,10 @@ export async function uploadFile(file, folder = "uploads") {
   formData.append("folder", folder);
   const res = await fetch("/api/upload", { method: "POST", body: formData });
   if (!res.ok) {
-    throw new Error(`/api/upload failed: ${res.status} ${res.statusText}`);
+    const err = new Error(`/api/upload failed: ${res.status} ${res.statusText}`);
+    if (res.status === 415) err.userMessage = "Please upload a photo or video file.";
+    if (res.status === 413) err.userMessage = "That file is too large (25MB max).";
+    throw err;
   }
   return res.json(); // { file_url }
 }

@@ -80,7 +80,7 @@ export default function ProductCard({ product, index = 0 }) {
     setStatus('adding');
     try {
       const sessionId = localStorage.getItem('cart_session') || (() => {
-        const id = 'sess_' + Date.now().toString(36);
+        const id = 'sess_' + crypto.randomUUID();
         localStorage.setItem('cart_session', id);
         return id;
       })();
