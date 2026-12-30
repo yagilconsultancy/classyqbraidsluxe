@@ -18,8 +18,9 @@ export async function onRequestPost({ request, env }) {
     if (apptMs === null) continue;
     const hours = (apptMs - nowMs) / 3600000;
     let label = null, col = null;
-    if (hours <= 72 && hours > 24 && !row.reminder_72h_sent) { label = "72 hours"; col = "reminder_72h_sent"; }
-    else if (hours <= 24 && hours >= 0 && !row.reminder_24h_sent) { label = "24 hours"; col = "reminder_24h_sent"; }
+    // Label states the real time left (a booking made 30h ahead shouldn't say "72 hours").
+    if (hours <= 72 && hours > 24 && !row.reminder_72h_sent) { label = hours >= 70 ? "72 hours" : `${Math.round(hours)} hours`; col = "reminder_72h_sent"; }
+    else if (hours <= 24 && hours >= 0 && !row.reminder_24h_sent) { label = hours >= 22 ? "24 hours" : hours < 1.5 ? "1 hour" : `${Math.round(hours)} hours`; col = "reminder_24h_sent"; }
     if (!label) continue;
     const { subject, html } = buildReminder(prepBooking(row), label);
     if (await trySend(env, { to: row.customer_email, subject, html })) {

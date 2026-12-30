@@ -46,14 +46,16 @@ export async function onRequestGet({ env }) {
   ]);
 
   const now = new Date();
-  const today = now.toISOString().slice(0, 10);
-  const in7 = new Date(now.getTime() + 7 * 86400000).toISOString().slice(0, 10);
+  // Appointment dates are Toronto local dates, so "today" must be too.
+  const torontoDate = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(d);
+  const today = torontoDate(now);
+  const in7 = torontoDate(new Date(now.getTime() + 7 * 86400000));
 
   const liveBookings = bookings.filter((b) => b.status !== "cancelled");
   const liveOrders = orders.filter((o) => o.status !== "cancelled");
   // Revenue = paid OR completed (imported/legacy bookings are completed but never marked paid). Cancelled never counts.
-  const paidBookings = bookings.filter((b) => b.status !== "cancelled" && (b.payment_status === "paid" || b.status === "completed"));
-  const paidOrders = orders.filter((o) => o.payment_status === "paid");
+  const paidBookings = bookings.filter((b) => b.status !== "cancelled" && b.payment_status !== "refunded" && (b.payment_status === "paid" || b.status === "completed"));
+  const paidOrders = orders.filter((o) => o.payment_status === "paid" && o.status !== "cancelled");
 
   const bookingRevenue = paidBookings.reduce((s, b) => s + (b.total_price || 0), 0);
   const orderRevenue = paidOrders.reduce((s, o) => s + (o.total || 0), 0);
